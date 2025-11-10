@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 长春亲子活力半日出行计划</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Comic Sans MS", "幼圆", "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f0f7ff;
+            padding: 15px;
+            background-image: radial-gradient(#42a5f5 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .header h1 {
+            color: #1976d2;
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px #bbdefb;
+            position: relative;
+            display: inline-block;
+        }
+        .header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(90deg, #ffb74d, #1976d2);
+            border-radius: 2px;
+        }
+        .header p {
+            color: #263238;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+        .plan-container {
+            margin-bottom: 25px;
+        }
+        
+        /* 桌面端表格样式 */
+        .plan-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 25px rgba(66, 165, 245, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: none;
+        }
+        .plan-table:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(66, 165, 245, 0.3);
+        }
+        .plan-table th {
+            background: linear-gradient(135deg, #1976d2, #42a5f5);
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: 3px solid #bbdefb;
+        }
+        .plan-table td {
+            padding: 14px;
+            font-size: 14px;
+            color: #263238;
+            border: 3px solid #bbdefb;
+            vertical-align: middle;
+        }
+        .plan-table tr:hover td {
+            background-color: #f9fbe7;
+        }
+        
+        /* 表格单元格样式 */
+        .time-cell {
+            background-color: #e3f2fd;
+            font-weight: bold;
+            color: #0d47a1;
+            text-align: center;
+        }
+        .time-cell::before { content: "⏱"; margin-right: 5px; }
+        .spot-cell {
+            color: #d35400;
+            font-weight: bold;
+            text-align: center;
+            font-size: 15px;
+        }
+        .traffic-cell {
+            color: #01579b;
+            line-height: 1.5;
+        }
+        .traffic-cell::before { content: "🚗"; margin-right: 5px; }
+        .money-cell {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            font-weight: bold;
+            text-align: center;
+        }
+        .money-cell::after { content: "💸"; margin-left: 5px; }
+        .intro-cell {
+            background-color: #e0f7fa;
+            line-height: 1.5;
+        }
+        .note-cell {
+            color: #c62828;
+            font-style: italic;
+            line-height: 1.5;
+            padding-left: 20px;
+            position: relative;
+        }
+        .note-cell::before {
+            content: "⚠️";
+            position: absolute;
+            left: -5px;
+            top: 2px;
+        }
+        
+        /* 共用样式 */
+        .food-highlight {
+            color: #d32f2f;
+            font-weight: bold;
+            background-color: #ffebee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .action-badge {
+            display: inline-block;
+            background-color: #ffb74d;
+            color: #263238;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #263238;
+            font-size: 15px;
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(66, 165, 245, 0.1);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 移动端卡片样式 - 完全展开 */
+        .mobile-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* 增加卡片间距 */
+        }
+        .time-card {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(66, 165, 245, 0.15);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .time-card:hover {
+            transform: translateY(-3px);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #1976d2, #42a5f5);
+            color: white;
+            padding: 15px; /* 加大头部高度 */
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-body {
+            padding: 18px; /* 加大内边距 */
+        }
+        .card-item h3 {
+            color: #d35400;
+            margin-bottom: 12px; /* 增加标题间距 */
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-detail {
+            margin-bottom: 15px; /* 增加详情间距 */
+            line-height: 1.6; /* 加大行高 */
+            font-size: 15px; /* 增大字体 */
+        }
+        .card-label {
+            font-weight: bold;
+            color: #1976d2;
+            display: block; /* 标签单独成行 */
+            margin-bottom: 5px;
+        }
+        .detail-content {
+            padding-left: 5px;
+        }
+        
+        /* 响应式切换 */
+        @media (min-width: 768px) {
+            .plan-table { display: table; }
+            .mobile-cards { display: none; }
+        }
+        @media (max-width: 767px) {
+            .plan-table { display: none; }
+            .mobile-cards { display: flex; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 长春亲子活力半日游·1大1小专属计划 🚀</h1>
+        <p>9:00-15:00 | 超划算攻略 | 适合10岁小探险家 | 含特色午餐</p >
+    </div>
+
+    <!-- 桌面端表格布局 -->
+    <div class="plan-container">
+        <table class="plan-table">
+            <tr>
+                <th>⏰ 时间区间</th>
+                <th>📍 行程地点</th>
+                <th>🚌 交通方式</th>
+                <th>💰 花费明细</th>
+                <th>📝 行程简介</th>
+                <th>⚠️ 注意事项</th>
+            </tr>
+            <tr>
+                <td class="time-cell">9:00-11:30</td>
+                <td class="spot-cell">伪满皇宫博物院<br><span class="action-badge">历史探险</span></td>
+                <td class="traffic-cell">地铁4号线（任意站点→伪满皇宫站C口出），步行2分钟</td>
+                <td class="money-cell">门票70元（成人）+ 0元（10岁儿童免票）+ 地铁6元（往返2人）= 76元</td>
+                <td class="intro-cell">中国三大宫廷遗址之一，有溥仪生活场景、珍贵文物，10岁孩子能通过实物+讲解了解历史，像小侦探一样发现历史秘密！</td>
+                <td class="note-cell">提前下载儿童版讲解音频，带好孩子身份证/户口本（免票凭证）</td>
+            </tr>
+            <tr>
+                <td class="time-cell">11:30-12:30</td>
+                <td class="spot-cell">午餐（老长春菜馆）<br><span class="action-badge">能量补充</span></td>
+                <td class="traffic-cell">从伪满皇宫步行8分钟（推荐：长春饭庄伪满皇宫店）</td>
+                <td class="money-cell">人均40元，1大1小共80元（无交通费）</td>
+                <td class="intro-cell">必点招牌菜：<br>1. <span class="food-highlight">老式锅包肉</span>：酸甜酥脆，孩子超爱；<br>2. <span class="food-highlight">酱香大骨头</span>：肉质软烂，啃着香；<br>3. <span class="food-highlight">酸菜白肉锅</span>：清爽解腻，适合亲子分享</td>
+                <td class="note-cell">提前电话预约，避免排队；可让商家做少盐版，适合孩子</td>
+            </tr>
+            <tr>
+                <td class="time-cell">12:30-13:00</td>
+                <td class="spot-cell">长影旧址博物馆<br><span class="action-badge">电影探秘</span></td>
+                <td class="traffic-cell">地铁4号线（伪满皇宫站→解放大路站）换乘2号线→文化广场站D口出，步行10分钟</td>
+                <td class="money-cell">门票68元（成人）+ 45元（10岁儿童学生票）+ 地铁8元（往返2人）= 121元</td>
+                <td class="intro-cell">新中国电影摇篮！有老摄影棚、电影道具，还有配音、拟音互动项目，10岁孩子能亲手体验电影制作，当一次小小电影人！</td>
+                <td class="note-cell">互动项目需排队，可先直奔拟音室，孩子体验感更强</td>
+            </tr>
+            <tr>
+                <td class="time-cell">13:00-14:40</td>
+                <td class="spot-cell">长影旧址博物馆游览<br><span class="action-badge">趣味探索</span></td>
+                <td class="traffic-cell">馆内步行游览（动线连贯，不走回头路）</td>
+                <td class="money-cell">0元（已含门票+交通）</td>
+                <td class="intro-cell">看黑白电影片段、复古道具车，打卡红砖墙拍照，还能了解《白毛女》《地道战》等经典影片的拍摄故事</td>
+                <td class="note-cell">跟着馆内指示牌走，避免迷路；带点小零食，孩子饿了能补充能量</td>
+            </tr>
+            <tr>
+                <td class="time-cell">14:40-15:00</td>
+                <td class="spot-cell">返程<br><span class="action-badge">满载而归</span></td>
+                <td class="traffic-cell">文化广场站乘地铁2号线，直达市区各枢纽（根据住宿地选择站点）</td>
+                <td class="money-cell">0元（已含往返交通）</td>
+                <td class="intro-cell">行程紧凑不赶时间，兼顾历史学习和趣味体验，亲子互动感强～</td>
+                <td class="note-cell">地铁内人不多，注意看好孩子；可让孩子记录1个最喜欢的景点</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- 移动端卡片布局 - 完全展开，不隐藏任何内容 -->
+    <div class="mobile-cards">
+        <!-- 时间段1 -->
+        <div class="time-card">
+            <div class="card-header">
+                <span>⏱</span>
+                <span>9:00-11:30</span>
+            </div>
+            <div class="card-body">
+                <h3>📍 伪满皇宫博物院 <span class="action-badge">历史探险</span></h3>
+                
+                <div class="card-detail">
+                    <span class="card-label">交通方式</span>
+                    <span class="detail-content">地铁4号线（任意站点→伪满皇宫站C口出），步行2分钟</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">花费明细</span>
+                    <span class="detail-content">门票70元（成人）+ 0元（10岁儿童免票）+ 地铁6元（往返2人）= 76元</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">行程简介</span>
+                    <span class="detail-content">中国三大宫廷遗址之一，有溥仪生活场景、珍贵文物，10岁孩子能通过实物+讲解了解历史，像小侦探一样发现历史秘密！</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">注意事项</span>
+                    <span class="detail-content">提前下载儿童版讲解音频，带好孩子身份证/户口本（免票凭证）</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 时间段2 -->
+        <div class="time-card">
+            <div class="card-header">
+                <span>⏱</span>
+                <span>11:30-12:30</span>
+            </div>
+            <div class="card-body">
+                <h3>🍽️ 午餐（老长春菜馆） <span class="action-badge">能量补充</span></h3>
+                
+                <div class="card-detail">
+                    <span class="card-label">交通方式</span>
+                    <span class="detail-content">从伪满皇宫步行8分钟（推荐：长春饭庄伪满皇宫店）</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">花费明细</span>
+                    <span class="detail-content">人均40元，1大1小共80元（无交通费）</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">推荐菜品</span>
+                    <span class="detail-content">
+                        1. <span class="food-highlight">老式锅包肉</span>：酸甜酥脆<br>
+                        2. <span class="food-highlight">酱香大骨头</span>：肉质软烂<br>
+                        3. <span class="food-highlight">酸菜白肉锅</span>：清爽解腻
+                    </span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">注意事项</span>
+                    <span class="detail-content">提前电话预约，避免排队；可让商家做少盐版，适合孩子</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 时间段3 -->
+        <div class="time-card">
+            <div class="card-header">
+                <span>⏱</span>
+                <span>12:30-13:00</span>
+            </div>
+            <div class="card-body">
+                <h3>🎬 长影旧址博物馆 <span class="action-badge">电影探秘</span></h3>
+                
+                <div class="card-detail">
+                    <span class="card-label">交通方式</span>
+                    <span class="detail-content">地铁4号线（伪满皇宫站→解放大路站）换乘2号线→文化广场站D口出，步行10分钟</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">花费明细</span>
+                    <span class="detail-content">门票68元（成人）+ 45元（10岁儿童学生票）+ 地铁8元（往返2人）= 121元</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">行程简介</span>
+                    <span class="detail-content">新中国电影摇篮！有老摄影棚、电影道具，还有配音、拟音互动项目，10岁孩子能亲手体验电影制作，当一次小小电影人！</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">注意事项</span>
+                    <span class="detail-content">互动项目需排队，可先直奔拟音室，孩子体验感更强</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 时间段4 -->
+        <div class="time-card">
+            <div class="card-header">
+                <span>⏱</span>
+                <span>13:00-14:40</span>
+            </div>
+            <div class="card-body">
+                <h3>🔍 长影旧址博物馆游览 <span class="action-badge">趣味探索</span></h3>
+                
+                <div class="card-detail">
+                    <span class="card-label">交通方式</span>
+                    <span class="detail-content">馆内步行游览（动线连贯，不走回头路）</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">花费明细</span>
+                    <span class="detail-content">0元（已含门票+交通）</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">行程简介</span>
+                    <span class="detail-content">看黑白电影片段、复古道具车，打卡红砖墙拍照，还能了解《白毛女》《地道战》等经典影片的拍摄故事</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">注意事项</span>
+                    <span class="detail-content">跟着馆内指示牌走，避免迷路；带点小零食，孩子饿了能补充能量</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 时间段5 -->
+        <div class="time-card">
+            <div class="card-header">
+                <span>⏱</span>
+                <span>14:40-15:00</span>
+            </div>
+            <div class="card-body">
+                <h3>🏠 返程 <span class="action-badge">满载而归</span></h3>
+                
+                <div class="card-detail">
+                    <span class="card-label">交通方式</span>
+                    <span class="detail-content">文化广场站乘地铁2号线，直达市区各枢纽（根据住宿地选择站点）</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">花费明细</span>
+                    <span class="detail-content">0元（已含往返交通）</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">行程简介</span>
+                    <span class="detail-content">行程紧凑不赶时间，兼顾历史学习和趣味体验，亲子互动感强～</span>
+                </div>
+                
+                <div class="card-detail">
+                    <span class="card-label">注意事项</span>
+                    <span class="detail-content">地铁内人不多，注意看好孩子；可让孩子记录1个最喜欢的景点</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>🎯 全程总花费约 277元（含门票+交通+午餐），10岁孩子免1个景点门票超划算！ 🎯</p >
+    </div>
+
+    <script>
+        // 页面加载动画
+        document.querySelectorAll('.time-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100 + index * 150);
+        });
+    </script>
+</body>
+</html>
